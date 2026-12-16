@@ -1,0 +1,87 @@
+# Start here
+Sample Studio turns three single-chord recordings into 21 playable Chord Organ loops.
+
+1. Make a Suno instrumental with Copy prompt, or record your own playing. Hold C major, C minor and C7 for four bars each. Keep the rhythm steady. Use audio you own or have permission to sample and share.
+
+2. Drop the recording here. Set the tempo, choose 2, 4 or 8 beats, and click the first beat of a clean section. Listen with Play crop.
+
+3. Check the root and chord type. Choose Capture loop once for each of the three types. A chord change inside a cut will repeat every time you play that button.
+
+4. Save project. Choose Preview bank, name the preset, then Export 21 chords. In Chord Organ choose Rhythm → Rescan rhythms.
+
+# Suno guide
+1. Choose an Optigan style or edit the sound description. Read the prompt and character count below it. With no recording loaded, choosing a style sets a suggested BPM. Once audio is open, the current tempo stays in place. Copy prompt puts text on your clipboard. Paste it into Suno. Save MIDI guide creates an optional 24-bar chord reference at that tempo. These buttons do not upload anything.
+
+2. The guide plays four bars each of C major, C minor and C dominant seventh, then repeats. Suno may change the order, key or tempo. Listen before choosing the cuts.
+
+3. Open the rendered WAV. Pick a clean 2, 4 or 8 beats of each chord. Check the root and chord type, then choose Capture loop. Repeat until all three slots are filled. Capturing the same type replaces that slot in memory.
+
+4. Click a filled slot to recall it. Adjust the selection and capture again to keep changes. Aim for consistent volume, timing and instrumentation across all three loops.
+
+The six examples suggest a lo-fi optical disc sound. If the result is too noisy, replace “mono disc hiss and flutter” with “warm mono, gentle wobble”. Suno generates new audio and may interpret the prompt differently each time.
+
+# Record your own
+Set the BPM in the top row. Save MIDI guide creates a 24-bar reference for your recording software. You can also play along with a metronome.
+
+Record in your DAW or recorder. Studio imports the finished audio. For the first four bars play C, E and G. For the next four, lower E to E-flat to play C minor. For the final four, play C, E, G and B-flat for C7. Repeat the sequence once.
+
+Keep the same sound, volume and groove throughout. Leave out fills and melody. Export a WAV and drop it into Studio. The middle two bars of each section are a good starting point.
+
+Separate files also work. Capture the first slot before opening the next file. Use the same BPM for all three.
+
+# Crop and tune
+The estimated key describes the recording. The chord estimate describes just the highlighted selection. They can differ. Trust your ears and correct Source root and Chord type before capturing.
+
+Choose the tempo and crop length first. Click a downbeat to start the crop. Drag the gold S at the top to change the start or E at the bottom to change the end. The opposite edge stays fixed. Drag away from a handle to draw a new range.
+
+Choose Start, End or Whole beside NUDGE. Use the 1 ms or 10 ms buttons to move just that edge or both together. Zoom follows the selected edge. Fine + and Fine − adjust the view in smaller steps. Zoom to crop shows the entire cut. The white line follows playback. If it moves outside the visible area, click Zoom to crop.
+
+For a short clip of about 2.4 to 9.6 seconds, tempo assumes the entire file spans eight beats. For a longer song the app estimates a pulse. If the speed sounds doubled or halved, type the correct BPM and click Set length again.
+
+Example — At 120 BPM, eight beats last four seconds. Select four seconds of C minor. Set Source root to C, type to Minor and Shift to D. Play shifted should sound like D minor. Shift to affects previews and individual WAVs. The bank uses all seven target roots automatically.
+Zoom + centers the view on the selection. Zoom − shows more audio. Use the arrows to pan or Fit to see the entire recording. Snap onset searches for a nearby rise in volume and starts the cut about 4 ms before it. Listen and nudge to correct it.
+
+Play crop, Play shifted and Save WAV use your exact selection. Set length fits the chosen number of beats. If a hand-edited range is different, Capture loop asks before resizing. Review the resized cut and capture again. Check the root and chord type each time.
+
+# Short loops
+At 120 BPM a two-beat crop takes one second. Choose 2 beats, click where the chord begins, then listen. If the warning suggests a chord change, move the start or shorten the loop. The estimate can miss quick changes or mistake a passing note for a new chord.
+
+Capture loop stores the short cut in the chosen slot. Each slot remembers its own beat count. Preview bank and Export 21 chords repeat 2 beats four times or 4 beats twice. An 8-beat crop plays once. Short fades at each join reduce clicks without stretching the beat. A sustained note may still reveal the join, so audition before export. Preview bank shows progress through all eight beats.
+
+# Timing and chords
+Try the tempo multipliers if the pulse feels wrong. Select multiple bars with a steady kick and choose Refine BPM to fit the nearby onsets. Check the eight-beat duration and audition your selection. A long passage works better than one with only a few beats. Click Set length after a tempo change.
+
+Auto snap adjusts a click to a nearby bass attack. After capturing all three slots, Align slots uses the major slot as the timing reference. It moves the other start points by up to 25 ms where there is room. Click a slot to hear the change. Undo align reverts the last alignment before a new capture.
+
+M3 means major third, m3 means minor third and b7 means flat seventh. The percentages are relative pitch strengths, not confidence scores. Chords are suggestions. If a recording has a lot of percussion, compare the cut by ear and choose the type manually.
+
+# Save and reopen
+Use Save project before closing or resetting. Choose a name for the .cssproj file. Open project restores your recording, selection, chord slots, tempo, target note, preset name and guide text. Files include decoded audio and can be large. You can move them independently of the original recordings.
+
+A project is editable. Export 21 chords creates a separate rhythm for Chord Organ. Save your project as well if you want to revisit it later.
+
+# Export and fixes
+Choose Preview bank to audition individual chords. Close the preview, enter a fresh preset name and choose Export 21 chords. Existing folders are protected. The exported bank is RMS matched, with peaks capped near 89%. Preview plays the raw shifted loops before bank matching. Each output is eight beats, stereo, 48 kHz, 24-bit PCM.
+
+Find the new folder under Documents → Chord Organ Rhythms. It contains 01_C.wav through 21_Bb7.wav plus rhythm.json. In Chord Organ, open Rhythm → Rescan rhythms, select your new rhythm and press a chord button.
+
+Wrong sound? Check the source root and type. A seventh needs a real dominant seventh clip. For an audible seam, choose a cleaner downbeat. If you change BPM after capturing, recall each slot and capture it again.
+
+The export reads back all 21 WAVs before publishing the folder. Levels.csv lists RMS, peak, loudness and measured delay for each chord. A positive delay means the shifted sound was late and the cut moved forward. Playback uses a 16-bit preview. Save WAV writes 24-bit audio. Limit individual pitch shifts to 60 seconds.
+
+Projects use compressed audio data and include source names. Keep projects private if they contain personal material. The preset metadata omits source filenames. Save a new project copy when converting from version 0.2.
+
+FFmpeg error? Use a Windows FFmpeg build with the rubberband audio filter. Put ffmpeg.exe beside SampleStudio.exe or on PATH. Reopen Studio. No internet or Suno account is needed to edit a local file.
+
+# Using another song
+If you have permission to sample a song, look for a passage that stays on one chord. Frequent changes can make even a two-beat cut unusable.
+
+1. Drop a local WAV, MP3, FLAC, M4A or OGG file on the window, or choose Open audio. The first ten minutes are loaded. The app does not fetch streaming links.
+
+2. Find a steady passage where the harmony stays on one chord. Try a quiet introduction, a rhythm guitar vamp or an instrumental break. Play crop loops exactly what you selected.
+
+3. Everything in a finished mix shifts together, including drums and voices. Sample Studio does not isolate instruments or turn major chords into minor ones. Use a different section or file for each chord type. Captured slots survive opening another file.
+
+4. If all you need is one loop, use Save WAV. The saved WAV keeps the selected length, even if it is shorter or longer than eight beats. A single WAV is not a complete Chord Organ rhythm.
+
+Use recordings you have permission to sample. The app cannot determine the rights for a song. Keep personal samples separate from a public GitHub release.
